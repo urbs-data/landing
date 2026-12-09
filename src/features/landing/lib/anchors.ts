@@ -4,7 +4,7 @@ import type { FileRoutesByTo } from "#/routeTree.gen";
 
 type LandingRoutePath = Extract<
   keyof FileRoutesByTo,
-  "/" | "/blog" | "/careers"
+  "/" | "/blog" | "/careers" | "/metis"
 >;
 
 /**
@@ -56,6 +56,7 @@ export function getLandingAnchors() {
     contact: home(ids.contact),
     blog: route("/blog"),
     careers: route("/careers"),
+    metis: route("/metis"),
   };
 
   return {

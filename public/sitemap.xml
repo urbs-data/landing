@@ -33,6 +33,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://urbsdata.com/metis</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/metis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/metis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/metis" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://urbsdata.com/en/metis</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/metis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/metis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/metis" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://urbsdata.com/careers</loc>
     <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/careers" />
     <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/careers" />
@@ -49,20 +65,20 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://urbsdata.com/careers/data-engineer-ssr</loc>
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/careers/data-engineer-ssr" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/careers/data-engineer-ssr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/careers/data-engineer-ssr" />
-    <lastmod>2026-10-05</lastmod>
+    <loc>https://urbsdata.com/careers/analista-negocio-procesos-ssr</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/careers/analista-negocio-procesos-ssr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/careers/analista-negocio-procesos-ssr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/careers/analista-negocio-procesos-ssr" />
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://urbsdata.com/en/careers/data-engineer-ssr</loc>
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/careers/data-engineer-ssr" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/careers/data-engineer-ssr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/careers/data-engineer-ssr" />
-    <lastmod>2026-10-05</lastmod>
+    <loc>https://urbsdata.com/en/careers/analista-negocio-procesos-ssr</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://urbsdata.com/careers/analista-negocio-procesos-ssr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://urbsdata.com/en/careers/analista-negocio-procesos-ssr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbsdata.com/careers/analista-negocio-procesos-ssr" />
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './features/landing/routes/index'
 import { Route as BlogRouteImport } from './features/blog/routes/blog'
 import { Route as CareersRouteImport } from './features/careers/routes/careers'
+import { Route as MetisRouteImport } from './features/metis/routes/metis'
 import { Route as PresentationsRouteImport } from './features/presentations/routes/presentations'
 import { Route as SignaturesRouteImport } from './features/signatures/routes/signatures'
 import { Route as SocialRouteImport } from './features/social/routes/social'
@@ -34,6 +35,11 @@ const BlogRoute = BlogRouteImport.update({
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetisRoute = MetisRouteImport.update({
+  id: '/metis',
+  path: '/metis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PresentationsRoute = PresentationsRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/careers': typeof CareersRouteWithChildren
+  '/metis': typeof MetisRoute
   '/presentations': typeof PresentationsRoute
   '/signatures': typeof SignaturesRoute
   '/social': typeof SocialRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/metis': typeof MetisRoute
   '/presentations': typeof PresentationsRoute
   '/signatures': typeof SignaturesRoute
   '/social': typeof SocialRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
   '/careers': typeof CareersRouteWithChildren
+  '/metis': typeof MetisRoute
   '/presentations': typeof PresentationsRoute
   '/signatures': typeof SignaturesRoute
   '/social': typeof SocialRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/careers'
+    | '/metis'
     | '/presentations'
     | '/signatures'
     | '/social'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/metis'
     | '/presentations'
     | '/signatures'
     | '/social'
@@ -146,6 +157,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blog'
     | '/careers'
+    | '/metis'
     | '/presentations'
     | '/signatures'
     | '/social'
@@ -160,6 +172,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
   CareersRoute: typeof CareersRouteWithChildren
+  MetisRoute: typeof MetisRoute
   PresentationsRoute: typeof PresentationsRoute
   SignaturesRoute: typeof SignaturesRoute
   SocialRoute: typeof SocialRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metis': {
+      id: '/metis'
+      path: '/metis'
+      fullPath: '/metis'
+      preLoaderRoute: typeof MetisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/presentations': {
@@ -277,6 +297,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
   CareersRoute: CareersRouteWithChildren,
+  MetisRoute: MetisRoute,
   PresentationsRoute: PresentationsRoute,
   SignaturesRoute: SignaturesRoute,
   SocialRoute: SocialRoute,

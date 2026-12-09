@@ -116,6 +116,7 @@ const careerEntries = collectionEntries(careers, "0.5");
 const entries: SitemapEntry[] = [
   staticEntry("/", "1.0", "monthly"),
   staticEntry("/blog", "0.8", "weekly"),
+  staticEntry("/metis", "0.8", "monthly"),
   // The careers index is only worth crawling while there are open roles.
   ...(careerEntries.length > 0
     ? [staticEntry("/careers", "0.6", "weekly"), ...careerEntries]

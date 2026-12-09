@@ -63,6 +63,10 @@ const translatedPathnames = createTranslatedPathnames({
     en: "/careers/$slug",
     es: "/careers/$slug",
   },
+  "/metis": {
+    en: "/metis",
+    es: "/metis",
+  },
   "/signatures": {
     en: "/signatures",
     es: "/signatures",

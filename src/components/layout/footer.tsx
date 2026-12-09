@@ -33,6 +33,7 @@ function getGroups() {
       links: [
         { label: m.nav_flow(), link: links.flow },
         { label: m.footer_pymes(), link: links.pymes },
+        { label: m.nav_metis(), link: links.metis },
         { label: m.footer_blog(), link: links.blog },
       ],
     },

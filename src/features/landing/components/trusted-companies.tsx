@@ -130,6 +130,24 @@ function getCompanies() {
       detail: m.company_on_city_detail(),
       website: "https://www.oncity.com/",
     },
+    {
+      name: "Nutrex",
+      src: "/assets/companies/nutrex.svg",
+      aspectRatio: 316 / 86,
+      sector: m.company_nutrex_sector(),
+      location: m.company_nutrex_location(),
+      detail: m.company_nutrex_detail(),
+      website: "https://nutrexinc.com/es/",
+    },
+    {
+      name: "Campo Simple",
+      src: "/assets/companies/campo-simple.svg",
+      aspectRatio: 210 / 41,
+      sector: m.company_campo_simple_sector(),
+      location: m.company_campo_simple_location(),
+      detail: m.company_campo_simple_detail(),
+      website: "https://www.camposimple.com.ar/default/",
+    },
   ];
 }
 

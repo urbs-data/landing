@@ -474,7 +474,7 @@
   "metis_hero_description": "Metis is the platform we built so anyone can query the lakehouse in plain language, with answers built on the semantic model your analysts already defined.",
   "metis_cta_try": "Try Metis",
   "metis_cta_demo": "Book a demo",
-  "metis_hero_trust": "Runs on your dbt models and your Metabase. No migration. Free {days}-day trial, no card required.",
+  "metis_hero_trust": "Runs on your lakehouse and your semantic model. No migration. Free {days}-day trial, no card required.",
   "metis_demo_label": "Metis demo video answering a sales question",
   "metis_problem_kicker": "The problem",
   "metis_problem_title": "Urgency, consistency, and availability rarely peak together.",

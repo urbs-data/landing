@@ -474,7 +474,7 @@
   "metis_hero_description": "Metis es la plataforma que desarrollamos para que cualquier persona consulte el lakehouse en lenguaje natural, con respuestas construidas sobre el modelo semántico que tus analistas ya definieron.",
   "metis_cta_try": "Probar Metis",
   "metis_cta_demo": "Agendar demo",
-  "metis_hero_trust": "Funciona sobre tus modelos de dbt y tu Metabase. Sin migraciones. Prueba gratis de {days} días, sin tarjeta.",
+  "metis_hero_trust": "Funciona sobre tu lakehouse y tu modelo semántico. Sin migraciones. Prueba gratis de {days} días, sin tarjeta.",
   "metis_demo_label": "Video demo de Metis respondiendo una pregunta de ventas",
   "metis_problem_kicker": "El problema",
   "metis_problem_title": "Urgencia, consistencia y disponibilidad rara vez van juntas.",

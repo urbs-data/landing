@@ -4,7 +4,7 @@ slug: "shortening-the-distance-self-service"
 title: "Your Data, in the Hands of Those Who Need It"
 description: "We found a way to guarantee fast, consistent access to organizational information without requiring technical skills from users."
 date: "2026-07-29"
-author: "Martina Di Carlo, Data Lead at Urbs Data"
+author: "Martina Di Carlo, COO at Urbs Data"
 readTime: "6 min"
 tags:
   - Data

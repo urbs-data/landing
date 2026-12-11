@@ -4,7 +4,7 @@ slug: "acortando-la-distancia-del-self-service"
 title: "Tus datos, en manos de quien los necesita"
 description: "Encontramos la manera de garantizar el acceso rápido y consistente a la información de la organización sin necesidad de exigir conocimientos técnicos a los usuarios."
 date: "2026-07-29"
-author: "Martina Di Carlo, Data Lead de Urbs Data"
+author: "Martina Di Carlo, COO de Urbs Data"
 readTime: "6 min"
 tags:
   - Data

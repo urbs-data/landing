@@ -1,6 +1,6 @@
 /**
- * Careers content definition. Runtime-agnostic (no Vite APIs) so the sitemap
- * script can build the same collection from the file system.
+ * Careers content definition. Runtime-agnostic (no Vite APIs) so tests
+ * can build the same collection from the file system.
  */
 import { z } from "zod";
 import {

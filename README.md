@@ -18,7 +18,7 @@ The site explains how Urbs Data helps companies organize scattered data, build r
 
 ## Requirements
 
-- Node.js `^22.22.2`, `^24.15.0` or `>=26` (required by jsdom 30; also runs `scripts/generate-sitemap.ts` with native TypeScript stripping)
+- Node.js `^22.22.2`, `^24.15.0` or `>=26` (required by jsdom 30)
 - pnpm
 
 Install dependencies:
@@ -43,8 +43,8 @@ http://localhost:3100
 
 ```bash
 pnpm dev              # Start Vite on port 3100
-pnpm build            # Regenerate public/sitemap.xml and build for production
-pnpm generate-sitemap # Regenerate public/sitemap.xml from blog and careers content
+pnpm build            # Build for production
+pnpm seo:check <url>  # Audit the SEO of a running site
 pnpm preview          # Preview the production build
 pnpm test             # Run Vitest
 pnpm format           # Format with Biome
@@ -64,11 +64,11 @@ src/features/presentations  Employee PowerPoint template downloads
 src/features/social         Employee social profile assets
 src/lib/content             Shared localized Markdown collection (blog, careers, sitemap)
 src/lib/employee-access.ts  Employee access gate (code check, signed cookie, rate limit)
-src/server.ts               Server entry: redirects and protected API routes
+src/server.ts               Server entry: redirects and protected API routes, /sitemap.xml
 src/env.ts                  Validated environment variables
 src/components              Shared UI and layout components
 src/i18n                    Locale policy, URL patterns, and Paraglide messages
-scripts                     Sitemap and asset generation scripts
+scripts                     Asset generation scripts
 public/assets               Publicly served site assets
 ```
 
@@ -390,7 +390,7 @@ src/features/careers/content/es
 src/features/careers/content/en
 ```
 
-The schema lives in `src/features/careers/lib/careers-collection.ts` and uses the same shared collection as the blog. The content folders exist (with a `.gitkeep`) even when there are no active career posts; while they are empty, `/careers` is left out of the sitemap.
+The schema lives in `src/features/careers/lib/careers-collection.ts` and uses the same shared collection as the blog. The content folders exist (with a `.gitkeep`) even when there are no active career posts; while they are empty, `/careers` is `noindex` and left out of the sitemap.
 
 ### Career Frontmatter
 
@@ -478,7 +478,7 @@ Avoid relative references like `./team.jpg` in careers unless an asset resolver 
 
 ## SEO and Open Graph
 
-Base metadata helpers live in `src/features/landing/lib/seo.ts`.
+Each page is defined once, with [anyseo](https://anyseo.vercel.app/docs/), in `src/features/landing/lib/seo.ts`: its head, translations and sitemap entry come from there. `src/lib/seo-app.ts` joins the pages and answers `/sitemap.xml`; a new route missing there does not compile.
 
 Blog and careers generate:
 
@@ -486,14 +486,14 @@ Blog and careers generate:
 - `description`
 - canonical URL
 - Open Graph title, description, URL, and image
-- Twitter title, description, and image
+- Twitter card (X reads the rest from Open Graph)
 
 Blog articles also add:
 
 - `og:type=article`
 - `article:published_time`
 - `article:author`
-- `article:tag`
+- `BlogPosting` structured data
 
 Open Graph images are generated through the landing `og-image` route.
 

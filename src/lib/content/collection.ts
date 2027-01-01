@@ -8,7 +8,7 @@
  * its own `slug`.
  *
  * The file source is injected so the same code runs in the app (Vite
- * `import.meta.glob`) and in plain Node scripts (see `./node-files.ts`). Keep
+ * `import.meta.glob`) and in plain Node (see `./node-files.ts`). Keep
  * this module free of Vite-only APIs and paraglide virtual modules.
  */
 import matter from "gray-matter";
@@ -57,21 +57,11 @@ export type CollectionEntry<T> = T & { localizedPaths: LocalizedPaths };
 
 export type RenderedCollectionEntry<T> = CollectionEntry<T> & { html: string };
 
-/** One piece of content across every locale it is published in. */
-export type CollectionSitemapEntry = {
-  id: string;
-  localizedPaths: LocalizedPaths;
-  /** Most recent `date` among its locales. */
-  lastmod: string;
-};
-
 export type Collection<T> = {
   /** Entries published in `locale`, newest first. */
   list(locale: AppLocale): Array<CollectionEntry<T>>;
   /** Entry by its localized slug, with rendered HTML; `null` when missing. */
   get(locale: AppLocale, slug: string): RenderedCollectionEntry<T> | null;
-  /** Every entry grouped by `id`, for the sitemap. */
-  entries(): CollectionSitemapEntry[];
 };
 
 type ZodIssue = z.core.$ZodIssue;
@@ -187,21 +177,6 @@ export function defineCollection<TSchema extends z.ZodType<BaseFrontmatter>>(
 
       entry.html ??= markdown.render(entry.body, { filePath: entry.filePath });
       return { ...entry.data, html: entry.html };
-    },
-    entries() {
-      const lastmodById = new Map<string, string>();
-      for (const { frontmatter } of parsed) {
-        const current = lastmodById.get(frontmatter.id);
-        if (!current || frontmatter.date > current) {
-          lastmodById.set(frontmatter.id, frontmatter.date);
-        }
-      }
-
-      return [...pathsById].map(([id, localizedPaths]) => ({
-        id,
-        localizedPaths,
-        lastmod: lastmodById.get(id) ?? "",
-      }));
     },
   };
 }

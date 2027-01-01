@@ -10,21 +10,13 @@ import {
   buildContactEmailHref,
   CAREERS_EMAIL,
 } from "#/features/landing/lib/contact-email";
-import { pageHead } from "#/features/landing/lib/seo";
-import { toAppLocale } from "#/i18n";
+import { careersIndexPage } from "#/features/landing/lib/seo";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
 export const Route = createFileRoute("/careers/")({
   loader: () => getAllCareerPosts({ data: { locale: getLocale() } }),
-  head: () => ({
-    meta: pageHead({
-      locale: toAppLocale(getLocale()),
-      path: "/careers",
-      title: m.careers_title(),
-      description: m.careers_description(),
-    }).meta,
-  }),
+  head: careersIndexPage.head,
   component: CareersIndexRoute,
 });
 

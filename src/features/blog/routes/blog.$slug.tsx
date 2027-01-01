@@ -1,8 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, Clock3, UserRound } from "lucide-react";
 import { getBlogArticle } from "#/features/blog/lib/blog";
-import { getSeoTitle, pageHead } from "#/features/landing/lib/seo";
-import { toAppLocale } from "#/i18n";
+import { blogArticlePage, getSeoTitle } from "#/features/landing/lib/seo";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
@@ -16,31 +15,10 @@ export const Route = createFileRoute("/blog/$slug")({
 
     return article;
   },
-  head: ({ loaderData, match }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: getSeoTitle(m.blog_article_not_found_title()) }],
-      };
-    }
-
-    // Canonical/hreflang links come from the root route, which reads
-    // `loaderData.localizedPaths`.
-    const { meta, scripts } = pageHead({
-      locale: toAppLocale(getLocale()),
-      path: match.pathname,
-      localizedPaths: loaderData.localizedPaths,
-      title: loaderData.title,
-      description: loaderData.description,
-      type: "article",
-      article: {
-        publishedTime: loaderData.date,
-        author: loaderData.author,
-        tags: loaderData.tags,
-      },
-    });
-
-    return { meta, scripts };
-  },
+  head: ({ params, loaderData }) =>
+    loaderData
+      ? blogArticlePage.head({ params, loaderData })
+      : { meta: [{ title: getSeoTitle(m.blog_article_not_found_title()) }] },
   component: BlogArticleRoute,
   notFoundComponent: BlogArticleNotFound,
 });

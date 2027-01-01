@@ -10,16 +10,7 @@ import { MotionConfig } from "motion/react";
 import { Footer } from "#/components/layout/footer";
 import { Header } from "#/components/layout/header";
 import { RouteActivityIndicator } from "#/components/route-activity-indicator";
-import {
-  getHomeJsonLd,
-  getHomeSeo,
-  getOgImageUrl,
-  isNoIndexPath,
-  jsonLdScript,
-  pageHead,
-  SITE_NAME,
-} from "#/features/landing/lib/seo";
-import { type LocalizedPaths, normalizePath, toAppLocale } from "#/i18n";
+import { getSeoTitle, SITE_NAME } from "#/features/landing/lib/seo";
 import { THEME_COLORS, themeInitScript } from "#/lib/theme";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
@@ -35,31 +26,10 @@ export const Route = createRootRoute({
   },
 
   head: ({ matches }) => {
-    const locale = toAppLocale(getLocale());
-    const home = getHomeSeo();
-    // De-localized pathname of the deepest match; the router rewrite strips the
-    // locale prefix on the way in, so this is the shared path across locales.
-    const deepestMatch = matches.at(-1);
-    const pathname = normalizePath(deepestMatch?.pathname ?? "/");
-    // A loader `notFound()` (unknown slug) or an unmatched URL: no canonical or
-    // hreflang for a page that does not exist.
+    // A loader `notFound()` (unknown slug) or an unmatched URL.
     const isNotFound = matches.some(
       (match) => match.status === "notFound" || match._notFound,
     );
-    const isHome = pathname === "/" && !isNotFound;
-    // Slug routes (blog, careers) return `localizedPaths` from their loader;
-    // the same protocol the locale switcher reads. Everything else maps the
-    // shared path to every locale.
-    const page = pageHead({
-      locale,
-      path: pathname,
-      localizedPaths: getLocalizedPaths(deepestMatch?.loaderData),
-      title: isNotFound ? m.not_found_title() : home.title,
-      description: isNotFound ? m.not_found_description() : home.description,
-      image: getOgImageUrl(locale),
-      imageAlt: home.imageAlt,
-      noIndex: isNotFound || isNoIndexPath(pathname),
-    });
 
     return {
       meta: [
@@ -69,16 +39,21 @@ export const Route = createRootRoute({
           content:
             "width=device-width, initial-scale=1, interactive-widget=resizes-content",
         },
-        { name: "keywords", content: home.keywords },
+        { name: "keywords", content: m.seo_home_keywords() },
         { name: "author", content: SITE_NAME },
         { name: "theme-color", content: THEME_COLORS.light },
         { name: "application-name", content: SITE_NAME },
         { name: "apple-mobile-web-app-title", content: SITE_NAME },
         { name: "geo.region", content: "AR" },
-        ...page.meta,
+        ...(isNotFound
+          ? [
+              { title: getSeoTitle(m.not_found_title()) },
+              { name: "description", content: m.not_found_description() },
+              { name: "robots", content: "noindex" },
+            ]
+          : []),
       ],
       links: [
-        ...page.links,
         {
           rel: "icon",
           href: "/favicon.svg",
@@ -118,26 +93,11 @@ export const Route = createRootRoute({
           href: appCss,
         },
       ],
-      scripts: isHome ? [jsonLdScript(getHomeJsonLd(locale))] : [],
     };
   },
   notFoundComponent: NotFoundPage,
   shellComponent: RootDocument,
 });
-
-function getLocalizedPaths(loaderData: unknown): LocalizedPaths | undefined {
-  if (
-    loaderData &&
-    typeof loaderData === "object" &&
-    "localizedPaths" in loaderData &&
-    loaderData.localizedPaths &&
-    typeof loaderData.localizedPaths === "object"
-  ) {
-    return loaderData.localizedPaths;
-  }
-
-  return undefined;
-}
 
 function NotFoundPage() {
   return (

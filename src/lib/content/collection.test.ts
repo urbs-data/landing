@@ -156,17 +156,6 @@ describe("defineCollection", () => {
     ).toThrow(/Duplicate test slug "older"/);
   });
 
-  it("groups entries by id for the sitemap, with the latest date", () => {
-    const entries = createCollection().entries();
-
-    expect(entries).toHaveLength(3);
-    expect(entries.find((entry) => entry.id === "older")).toEqual({
-      id: "older",
-      localizedPaths: { es: "/posts/mas-viejo", en: "/en/posts/older" },
-      lastmod: "2026-01-03",
-    });
-  });
-
   it("ignores files outside a locale folder", () => {
     const collection = createCollection({
       "../content/README.md": "# Notes",
@@ -178,7 +167,7 @@ describe("defineCollection", () => {
       }),
     });
 
-    expect(collection.entries()).toHaveLength(3);
+    expect(collection.get("es", "plus-vieux")).toBeNull();
   });
 });
 
@@ -189,5 +178,5 @@ it("parses the real blog content", async () => {
     ),
   );
 
-  expect(blog.entries().length).toBeGreaterThan(0);
+  expect(blog.list("es").length).toBeGreaterThan(0);
 });

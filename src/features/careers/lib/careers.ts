@@ -18,7 +18,7 @@ let careers: Collection<CareerFrontmatter> | undefined;
 
 // Content is static: index it once, on first use, and only on the server so
 // the Markdown sources and parsers stay out of the client bundle.
-const getCareers = createServerOnlyFn(
+export const getCareers = createServerOnlyFn(
   () =>
     (careers ??= defineCareersCollection(
       import.meta.glob<string>("../content/**/*.md", {

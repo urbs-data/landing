@@ -9,11 +9,6 @@ export type LocalizedPaths = Partial<Record<AppLocale, string>>;
 
 export const SITE_URL = "https://urbsdata.com";
 
-export const hreflangByLocale: Record<AppLocale, string> = {
-  es: "es-AR",
-  en: "en",
-};
-
 export const localeLabels: Record<AppLocale, string> = {
   en: "English",
   es: "Español",
@@ -32,7 +27,7 @@ export function toAppLocale(value?: string | null): AppLocale {
  * Normalizes a de-localized pathname: leading slash, no trailing slash, "/"
  * for the home page.
  */
-export function normalizePath(pathname: string) {
+function normalizePath(pathname: string) {
   const path = pathname.replace(/\/+$/, "");
   return path.startsWith("/") ? path || "/" : `/${path}`;
 }

@@ -9,24 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "#/components/ui/card";
-import { getSeoTitle } from "#/features/landing/lib/seo";
+import { socialPage } from "#/features/landing/lib/seo";
 import { getSocialAssetCatalog } from "#/features/social/lib/social-assets";
 import { getEmployeeAccess } from "#/lib/employee-access";
 import { m } from "#/paraglide/messages";
 
 export const Route = createFileRoute("/social")({
   loader: () => getEmployeeAccess(),
-  head: () => ({
-    meta: [
-      {
-        title: getSeoTitle(m.social_title()),
-      },
-      {
-        name: "description",
-        content: m.social_description(),
-      },
-    ],
-  }),
+  head: () => socialPage.head({ params: {} }),
   component: SocialRoute,
 });
 

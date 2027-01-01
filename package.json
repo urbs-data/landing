@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite dev --port 3100",
     "generate-routes": "tsr generate",
-    "build": "vite build",
+    "build": "vitest run src/lib/content && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "format": "biome format",

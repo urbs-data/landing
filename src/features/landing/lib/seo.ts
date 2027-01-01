@@ -226,6 +226,13 @@ export const blogArticlePage = site.page("/blog/$slug", {
 });
 
 export const careersIndexPage = site.page("/careers", {
+  // A locale without open roles is `noindex`, so it is not a translation.
+  alternates: (posts: readonly CareerPostMetadata[]) => {
+    const inLocale = (locale: AppLocale): Path | false =>
+      posts.some((post) => post.localizedPaths[locale]) ? "/careers" : false;
+
+    return { es: inLocale("es"), en: inLocale("en") };
+  },
   meta: (posts: readonly CareerPostMetadata[], { locale }) => {
     const page = captioned(
       locale,

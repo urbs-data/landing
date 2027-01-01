@@ -43,7 +43,7 @@ http://localhost:3100
 
 ```bash
 pnpm dev              # Start Vite on port 3100
-pnpm build            # Build for production
+pnpm build            # Validate blog and careers content and build for production
 pnpm seo:check <url>  # Audit the SEO of a running site
 pnpm preview          # Preview the production build
 pnpm test             # Run Vitest

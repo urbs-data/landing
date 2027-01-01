@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { careersIndexPage } from "#/features/landing/lib/seo";
 import { seoApp } from "./seo-app";
 
 it("lists public pages in both languages and leaves internal ones out", async () => {
@@ -32,4 +33,32 @@ it("keeps the careers index out of search only while it has no open roles", asyn
     expect(head?.indexable).toBe(
       roles.some((role) => role.head?.locale === head?.locale),
     );
+});
+
+it("only pairs the careers index with languages that have open roles", () => {
+  const role = {
+    id: "role",
+    slug: "rol",
+    title: "Rol",
+    description: "Descripción",
+    date: "2026-01-01",
+    team: "Datos",
+    location: "Remoto",
+    type: "Full time",
+    applyUrl: "",
+  };
+  const languages = (localizedPaths: { es: string; en?: string }) =>
+    Object.keys(
+      careersIndexPage.resolve({
+        data: [{ ...role, localizedPaths }],
+        locale: "es",
+      }).languages,
+    );
+
+  expect(languages({ es: "/careers/rol" })).toEqual([]);
+  expect(languages({ es: "/careers/rol", en: "/en/careers/role" })).toEqual([
+    "es",
+    "en",
+    "x-default",
+  ]);
 });

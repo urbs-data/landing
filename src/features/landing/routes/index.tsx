@@ -7,9 +7,10 @@ import { ProcessSection } from "../components/process-section";
 import { Pymes } from "../components/pymes";
 import { Services } from "../components/services";
 import { TrustedCompanies } from "../components/trusted-companies";
+import { homePage } from "../lib/seo";
 
-// Canonical and hreflang links are emitted for every route by __root.tsx.
 export const Route = createFileRoute("/")({
+  head: () => homePage.head({ params: {} }),
   component: RouteComponent,
 });
 

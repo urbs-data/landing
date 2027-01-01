@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { defineBlogCollection } from "#/features/blog/lib/blog-collection";
+import { defineCareersCollection } from "#/features/careers/lib/careers-collection";
 import { type ContentFiles, defineCollection } from "./collection";
 import { readContentFiles } from "./node-files";
 
@@ -156,17 +157,6 @@ describe("defineCollection", () => {
     ).toThrow(/Duplicate test slug "older"/);
   });
 
-  it("groups entries by id for the sitemap, with the latest date", () => {
-    const entries = createCollection().entries();
-
-    expect(entries).toHaveLength(3);
-    expect(entries.find((entry) => entry.id === "older")).toEqual({
-      id: "older",
-      localizedPaths: { es: "/posts/mas-viejo", en: "/en/posts/older" },
-      lastmod: "2026-01-03",
-    });
-  });
-
   it("ignores files outside a locale folder", () => {
     const collection = createCollection({
       "../content/README.md": "# Notes",
@@ -178,16 +168,17 @@ describe("defineCollection", () => {
       }),
     });
 
-    expect(collection.entries()).toHaveLength(3);
+    expect(collection.get("es", "plus-vieux")).toBeNull();
   });
 });
 
-it("parses the real blog content", async () => {
-  const blog = defineBlogCollection(
-    await readContentFiles(
-      join(import.meta.dirname, "../../features/blog/content"),
-    ),
+it.each([
+  ["blog", defineBlogCollection],
+  ["careers", defineCareersCollection],
+])("parses the real %s content", async (feature, define) => {
+  const files = await readContentFiles(
+    join(import.meta.dirname, `../../features/${feature}/content`),
   );
 
-  expect(blog.entries().length).toBeGreaterThan(0);
+  expect(() => define(files)).not.toThrow();
 });

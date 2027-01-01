@@ -14,6 +14,7 @@ import {
 } from "./features/social/lib/social-assets";
 import { isLocale, toAppLocale } from "./i18n";
 import { employeeAccess } from "./lib/employee-access";
+import { seoApp } from "./lib/seo-app";
 import { paraglideMiddleware } from "./paraglide/server.js";
 
 type RouteHandler = (
@@ -121,6 +122,10 @@ export default {
           }),
         );
       }
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      return seoApp.fetch(req);
     }
 
     if (url.pathname === "/api/employee-access/verify") {

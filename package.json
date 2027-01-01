@@ -11,15 +11,17 @@
   "scripts": {
     "dev": "vite dev --port 3100",
     "generate-routes": "tsr generate",
-    "build": "pnpm generate-sitemap && vite build",
-    "generate-sitemap": "node scripts/generate-sitemap.ts",
+    "build": "vitest run src/lib/content && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check"
+    "check": "biome check",
+    "seo:check": "anyseo check"
   },
   "dependencies": {
+    "@anyseo/core": "^0.3.3",
+    "@anyseo/tanstack": "^0.3.3",
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
@@ -66,6 +68,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anyseo/cli": "^0.3.3",
     "@biomejs/biome": "2.5.15",
     "@inlang/paraglide-js": "^2.28.0",
     "@rolldown/plugin-babel": "^0.2.4",

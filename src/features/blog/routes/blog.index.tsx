@@ -1,21 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Clock3, UserRound } from "lucide-react";
 import { getAllBlogArticles } from "#/features/blog/lib/blog";
-import { pageHead } from "#/features/landing/lib/seo";
-import { toAppLocale } from "#/i18n";
+import { blogIndexPage } from "#/features/landing/lib/seo";
 import { m } from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => getAllBlogArticles({ data: { locale: getLocale() } }),
-  head: () => ({
-    meta: pageHead({
-      locale: toAppLocale(getLocale()),
-      path: "/blog",
-      title: m.blog_title(),
-      description: m.blog_description(),
-    }).meta,
-  }),
+  head: () => blogIndexPage.head({ params: {} }),
   component: BlogIndexRoute,
 });
 

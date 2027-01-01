@@ -1,7 +1,6 @@
 /**
  * Node adapter for `defineCollection`'s `files`: the plain-fs counterpart of
  * the app's `import.meta.glob("../content/**\/*.md", { query: "?raw" })`.
- * Used by build scripts that run without Vite.
  */
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";

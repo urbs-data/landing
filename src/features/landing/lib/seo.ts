@@ -226,23 +226,12 @@ export const blogArticlePage = site.page("/blog/$slug", {
 });
 
 export const careersIndexPage = site.page("/careers", {
-  // A locale without open roles is `noindex`, so it is not a translation.
-  alternates: (posts: readonly CareerPostMetadata[]) => {
-    const inLocale = (locale: AppLocale): Path | false =>
-      posts.some((post) => post.localizedPaths[locale]) ? "/careers" : false;
-
-    return { es: inLocale("es"), en: inLocale("en") };
-  },
-  meta: (posts: readonly CareerPostMetadata[], { locale }) => {
-    const page = captioned(
+  meta: (_: undefined, { locale }) =>
+    captioned(
       locale,
       m.careers_title({}, { locale }),
       m.careers_description({}, { locale }),
-    );
-
-    // Without open roles there is nothing to find here.
-    return posts.length > 0 ? page : { ...page, index: false };
-  },
+    ),
 });
 
 export const careerPostPage = site.page("/careers/$slug", {

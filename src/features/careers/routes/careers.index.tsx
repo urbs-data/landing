@@ -16,7 +16,7 @@ import { getLocale } from "#/paraglide/runtime";
 
 export const Route = createFileRoute("/careers/")({
   loader: () => getAllCareerPosts({ data: { locale: getLocale() } }),
-  head: careersIndexPage.head,
+  head: () => careersIndexPage.head({ params: {} }),
   component: CareersIndexRoute,
 });
 
@@ -27,6 +27,18 @@ function CareersIndexRoute() {
     subject: m.careers_spontaneous_email_subject(),
     body: m.careers_spontaneous_email_body({ email: CAREERS_EMAIL }),
   });
+
+  const about = [
+    {
+      title: m.careers_work_title(),
+      description: m.careers_work_description(),
+    },
+    {
+      title: m.careers_profiles_title(),
+      description: m.careers_profiles_description(),
+    },
+    { title: m.careers_how_title(), description: m.careers_how_description() },
+  ];
 
   return (
     <main className="bg-background pb-16 pt-28 text-foreground sm:pt-32 lg:pb-24 lg:pt-36">
@@ -106,6 +118,19 @@ function CareersIndexRoute() {
         <p className="mt-3 text-muted-foreground text-sm">
           {m.careers_apply_note({ email: CAREERS_EMAIL })}
         </p>
+
+        <div className="mt-16 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
+          {about.map(({ title, description }) => (
+            <section key={title}>
+              <h2 className="font-heading font-semibold text-xl tracking-normal">
+                {title}
+              </h2>
+              <p className="mt-3 text-muted-foreground leading-7">
+                {description}
+              </p>
+            </section>
+          ))}
+        </div>
       </section>
     </main>
   );

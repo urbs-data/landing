@@ -38,13 +38,7 @@ export const seoApp = site.app(
     metisPage,
     blogIndexPage,
     blogArticlePage.list(() => slugEntries(getBlog())),
-    careersIndexPage.list(() =>
-      locales.map((locale) => ({
-        params: {},
-        locale,
-        data: getCareers().list(locale),
-      })),
-    ),
+    careersIndexPage,
     careerPostPage.list(() => slugEntries(getCareers())),
     presentationsPage,
     signaturesPage,

@@ -1,5 +1,4 @@
 import { expect, it } from "vitest";
-import { careersIndexPage } from "#/features/landing/lib/seo";
 import { seoApp } from "./seo-app";
 
 it("lists public pages in both languages and leaves internal ones out", async () => {
@@ -24,41 +23,9 @@ it("pairs the translations of an article whose slug differs", async () => {
   });
 });
 
-it("keeps the careers index out of search only while it has no open roles", async () => {
-  const pages = await seoApp.pages();
-  const indexes = pages.filter(({ route }) => route === "/careers");
-  const roles = pages.filter(({ route }) => route === "/careers/$slug");
+it("keeps the careers index in search even without open roles", async () => {
+  const urls = (await seoApp.entries()).map(({ loc }) => loc);
 
-  for (const { head } of indexes)
-    expect(head?.indexable).toBe(
-      roles.some((role) => role.head?.locale === head?.locale),
-    );
-});
-
-it("only pairs the careers index with languages that have open roles", () => {
-  const role = {
-    id: "role",
-    slug: "rol",
-    title: "Rol",
-    description: "Descripción",
-    date: "2026-01-01",
-    team: "Datos",
-    location: "Remoto",
-    type: "Full time",
-    applyUrl: "",
-  };
-  const languages = (localizedPaths: { es: string; en?: string }) =>
-    Object.keys(
-      careersIndexPage.resolve({
-        data: [{ ...role, localizedPaths }],
-        locale: "es",
-      }).languages,
-    );
-
-  expect(languages({ es: "/careers/rol" })).toEqual([]);
-  expect(languages({ es: "/careers/rol", en: "/en/careers/role" })).toEqual([
-    "es",
-    "en",
-    "x-default",
-  ]);
+  expect(urls).toContain("https://urbsdata.com/careers");
+  expect(urls).toContain("https://urbsdata.com/en/careers");
 });

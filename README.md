@@ -390,7 +390,7 @@ src/features/careers/content/es
 src/features/careers/content/en
 ```
 
-The schema lives in `src/features/careers/lib/careers-collection.ts` and uses the same shared collection as the blog. The content folders exist (with a `.gitkeep`) even when there are no active career posts; while they are empty, `/careers` is `noindex` and left out of the sitemap.
+The schema lives in `src/features/careers/lib/careers-collection.ts` and uses the same shared collection as the blog. The content folders exist (with a `.gitkeep`) even when there are no active career posts; `/careers` stays indexed all year to receive open applications.
 
 ### Career Frontmatter
 
